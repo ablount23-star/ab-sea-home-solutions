@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AB Sea Home Solutions — Get a Cash Offer Today</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --navy: #0d1b2a; --teal: #00b89c; --teal2: #009984; --white: #ffffff; --gray: #f5f7fa; --text: #1a2d3e; --muted: #6b7c8d; --light: #e8ecf1; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif; background: var(--white); color: var(--text); }
+nav { background: var(--navy); padding: 0 48px; height: 68px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+.brand-ab { color: var(--teal); font-weight: 800; font-size: 22px; }
+.brand-name { color: white; font-weight: 700; font-size: 20px; margin-left: 6px; }
+.nav-cta { background: var(--teal); color: white; border: none; border-radius: 8px; padding: 11px 24px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.hero { display: flex; min-height: calc(100vh - 68px); }
+.hero-left { flex: 1; padding: 72px 64px 72px 80px; display: flex; flex-direction: column; justify-content: center; }
+.hero-eyebrow { color: var(--teal); font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+.hero-title { font-size: clamp(40px,5vw,62px); font-weight: 900; line-height: 1.08; color: var(--navy); margin-bottom: 24px; }
+.hero-sub { font-size: 18px; line-height: 1.65; color: #4a5568; max-width: 480px; margin-bottom: 40px; }
+.checklist { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.checklist li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; color: #2d3748; font-weight: 500; }
+.check-icon { flex-shrink: 0; width: 22px; height: 22px; background: var(--teal); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 13px; font-weight: 700; }
+.hero-right { width: 420px; display: flex; align-items: center; justify-content: center; padding: 48px; background: #f7f9fb; border-left: 1px solid var(--light); }
+.chat-widget { width: 100%; max-width: 380px; background: white; border-radius: 16px; box-shadow: 0 8px 40px rgba(0,0,0,0.12); display: flex; flex-direction: column; overflow: hidden; height: 560px; }
+.widget-header { background: var(--navy); padding: 18px 20px; display: flex; align-items: center; gap: 12px; }
+.widget-avatar { width: 36px; height: 36px; background: var(--teal); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: white; font-size: 14px; }
+.widget-title { color: white; font-weight: 700; font-size: 15px; }
+.widget-subtitle { color: rgba(255,255,255,0.55); font-size: 12px; }
+.online-dot { width: 7px; height: 7px; background: #48bb78; border-radius: 50%; animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.widget-messages { flex: 1; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px; background: #fafbfc; }
+.msg { display: flex; flex-direction: column; max-width: 85%; }
+.msg-bot { align-self: flex-start; }
+.msg-user { align-self: flex-end; }
+.msg-bubble { padding: 12px 15px; border-radius: 16px; font-size: 14px; line-height: 1.55; }
+.msg-bot .msg-bubble { background: white; color: var(--text); border: 1px solid #e8ecf0; border-bottom-left-radius: 4px; }
+.msg-user .msg-bubble { background: var(--teal); color: white; border-bottom-right-radius: 4px; }
+.widget-progress { padding: 10px 16px 4px; background: white; border-top: 1px solid #f0f0f0; }
+.progress-label { font-size: 11px; color: var(--muted); margin-bottom: 5px; display: flex; justify-content: space-between; }
+.progress-track { height: 4px; background: #e8ecf0; border-radius: 2px; }
+.progress-fill { height: 4px; background: var(--teal); border-radius: 2px; transition: width 0.4s ease; }
+.widget-input-area { padding: 14px 16px; border-top: 1px solid #e8ecf0; display: flex; gap: 8px; background: white; }
+.widget-input { flex: 1; border: 1.5px solid #e0e6ec; border-radius: 24px; padding: 10px 16px; font-size: 14px; outline: none; }
+.widget-input:focus { border-color: var(--teal); }
+.widget-send { background: var(--teal); color: white; border: none; border-radius: 24px; padding: 10px 22px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.section { padding: 80px; }
+.section-alt { background: var(--gray); }
+.section-title { font-size: 36px; font-weight: 800; color: var(--navy); margin-bottom: 12px; text-align: center; }
+.section-sub { font-size: 17px; color: var(--muted); text-align: center; max-width: 560px; margin: 0 auto 56px; line-height: 1.6; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.step-card { background: white; border-radius: 16px; padding: 32px 28px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.step-num { width: 52px; height: 52px; background: var(--navy); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; margin: 0 auto 20px; }
+.trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.trust-card { background: white; border-radius: 12px; padding: 28px; border-top: 4px solid var(--teal); }
+.trust-num { font-size: 36px; font-weight: 900; color: var(--teal); }
+.trust-label { font-size: 15px; color: var(--muted); margin-top: 4px; }
+footer { background: var(--navy); color: rgba(255,255,255,0.6); text-align: center; padding: 28px 48px; font-size: 14px; }
+footer a { color: var(--teal); text-decoration: none; }
+@media (max-width: 900px) { .hero { flex-direction: column; } .hero-left { padding: 48px 32px; } .hero-right { width: 100%; padding: 32px; border-left: none; border-top: 1px solid var(--light); } nav { padding: 0 24px; } .section { padding: 56px 32px; } .steps { grid-template-columns: 1fr; } .trust-grid { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<nav>
+  <div><span class="brand-ab">AB</span><span class="brand-name">Sea Home Solutions</span></div>
+  <button class="nav-cta" onclick="document.getElementById('widget-input').focus()">Get a Cash Offer</button>
+</nav>
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Get a Cash Offer Today</p>
+    <h1 class="hero-title">Tell us about<br>your property.</h1>
+    <p class="hero-sub">Answer a few quick questions and someone from <strong>AB Sea Home Solutions</strong> will follow up with a no-obligation cash offer — usually within <strong>24 hours.</strong></p>
+    <ul class="checklist">
+      <li><span class="check-icon">✓</span>No repairs or cleanout required</li>
+      <li><span class="check-icon">✓</span>Close on your timeline — as fast as 7 days</li>
+      <li><span class="check-icon">✓</span>No commissions or agent fees</li>
+      <li><span class="check-icon">✓</span>We buy land, farms, homes, and multifamily</li>
+      <li><span class="check-icon">✓</span>Any condition, any situation</li>
+    </ul>
+  </div>
+  <div class="hero-right">
+    <div class="chat-widget">
+      <div class="widget-header">
+        <div class="widget-avatar">AB</div>
+        <div><div class="widget-title">AB Sea Home Solutions</div><div class="widget-subtitle">Property intake</div></div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:5px;color:rgba(255,255,255,0.6);font-size:11px;"><div class="online-dot"></div>Online</div>
+      </div>
+      <div class="widget-messages" id="chat-messages"></div>
+      <div class="widget-progress">
+        <div class="progress-label"><span id="progress-label">Getting started...</span><span id="progress-pct">0%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div class="widget-input-area">
+        <input class="widget-input" id="widget-input" placeholder="Type your answer..." onkeydown="if(event.key==='Enter')sendMsg()" autocomplete="off">
+        <button class="widget-send" onclick="sendMsg()">Send</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" id="how-it-works">
+  <h2 class="section-title">How It Works</h2>
+  <p class="section-sub">Simple. Fast. No pressure.</p>
+  <div class="steps">
+    <div class="step-card"><div class="step-num">1</div><div style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:10px;">Tell Us About Your Property</div><div style="font-size:15px;color:var(--muted);line-height:1.6;">Fill out the short form on this page. Takes less than 2 minutes.</div></div>
+    <div class="step-card"><div class="step-num">2</div><div style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:10px;">Receive a Cash Offer</div><div style="font-size:15px;color:var(--muted);line-height:1.6;">We reach out within 24 hours with a fair, no-obligation cash offer.</div></div>
+    <div class="step-card"><div class="step-num">3</div><div style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:10px;">Close on Your Schedule</div><div style="font-size:15px;color:var(--muted);line-height:1.6;">You choose the closing date. As fast as 7 days or as long as you need.</div></div>
+  </div>
+</section>
+<section class="section" id="about">
+  <h2 class="section-title">Why AB Sea Home Solutions?</h2>
+  <p class="section-sub">Local investors who buy directly — no middlemen, no delays.</p>
+  <div class="trust-grid">
+    <div class="trust-card"><div class="trust-num">24hr</div><div class="trust-label">Typical offer turnaround</div></div>
+    <div class="trust-card"><div class="trust-num">7 days</div><div class="trust-label">Fastest possible close</div></div>
+    <div class="trust-card"><div class="trust-num">$0</div><div class="trust-label">Fees, commissions, or repairs</div></div>
+    <div class="trust-card"><div class="trust-num">All types</div><div class="trust-label">Homes, land, farms, multifamily</div></div>
+    <div class="trust-card"><div class="trust-num">Any condition</div><div class="trust-label">We buy as-is</div></div>
+    <div class="trust-card"><div class="trust-num">Local</div><div class="trust-label">Real investors, not a call center</div></div>
+  </div>
+</section>
+<footer>
+  <strong style="color:white;">AB Sea Home Solutions</strong> &nbsp;|&nbsp; Real Estate Investment &nbsp;|&nbsp; <a href="mailto:ablount23@gmail.com">ablount23@gmail.com</a><br><br>
+  <small>© 2026 AB Sea Home Solutions. We are real estate investors, not licensed real estate agents. By submitting this form, you consent to be contacted by AB Sea Home Solutions regarding your property.</small>
+</footer>
+<script>
+var flow=[
+  {q:"Hi! I'm the AB Sea intake assistant.\n\nWhat's your name?",field:'name'},
+  {q:"Nice to meet you, {name}!\n\nWhat's the property address?",field:'address'},
+  {q:"What city and state?",field:'city'},
+  {q:"Best phone number to reach you?",field:'phone'},
+  {q:"Are you the owner?",field:'owner',options:['Yes, I own it','No, I represent the owner','Other']},
+  {q:"Reason for selling?",field:'reason',options:['Inherited / Estate','Behind on payments','Divorce','Relocating','Repairs needed','Just want to sell fast','Other']},
+  {q:"Property condition?",field:'condition',options:['Move-in ready','Needs minor repairs','Needs major repairs','Uninhabitable / teardown']},
+  {q:"Do you have a price in mind? (or say No if flexible)",field:'price'},
+  {q:"How soon to close?",field:'timeline',options:['ASAP (7-14 days)','30 days','60-90 days','Flexible']},
+  {q:"Last one — your email so we can send the offer?",field:'email'}
+];
+var step=0,data={},submitted=false;
+function addMsg(who,text){
+  var c=document.getElementById('chat-messages'),d=document.createElement('div');
+  d.className='msg msg-'+who;
+  d.innerHTML='<div class="msg-bubble">'+text.replace(/\n/g,'<br>')+'</div>';
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function addOptions(opts){
+  var c=document.getElementById('chat-messages'),d=document.createElement('div');
+  d.style.cssText='display:flex;flex-wrap:wrap;gap:8px;padding:4px 0;';
+  opts.forEach(function(o){
+    var b=document.createElement('button');
+    b.textContent=o;
+    b.style.cssText='background:#f0f4f8;border:1.5px solid #d0dae6;border-radius:20px;padding:7px 14px;font-size:13px;cursor:pointer;color:#1a2d3e;font-weight:500;';
+    b.onclick=function(){c.removeChild(d);document.getElementById('widget-input').value=o;sendMsg();};
+    d.appendChild(b);
+  });
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function askStep(){
+  if(step>=flow.length){finish();return;}
+  var q=flow[step].q.replace('{name}',data.name?data.name.split(' ')[0]:'');
+  setTimeout(function(){
+    addMsg('bot',q);
+    if(flow[step].options)addOptions(flow[step].options);
+    var pct=Math.round((step/flow.length)*100);
+    document.getElementById('progress-fill').style.width=pct+'%';
+    document.getElementById('progress-pct').textContent=pct+'%';
+    document.getElementById('widget-input').focus();
+  },700);
+}
+function sendMsg(){
+  if(submitted)return;
+  var input=document.getElementById('widget-input'),val=input.value.trim();
+  if(!val)return;
+  input.value='';
+  addMsg('user',val);
+  data[flow[step].field]=val;
+  step++;
+  if(step>=flow.length)finish();
+  else askStep();
+}
+function finish(){
+  submitted=true;
+  var input=document.getElementById('widget-input');
+  input.disabled=true;input.placeholder='Submitted ✓';
+  document.getElementById('progress-fill').style.width='100%';
+  document.getElementById('progress-pct').textContent='100%';
+  document.getElementById('progress-label').textContent='Submitted!';
+  setTimeout(function(){
+    addMsg('bot','Thank you, '+(data.name||'there').split(' ')[0]+'! 🎉\n\nWe\'ve received your info for:\n📍 '+(data.address||'your property')+', '+(data.city||'')+'\n\nSomeone will reach out to '+(data.phone||'you')+' within 24 hours with a fair cash offer.');
+    var leads=JSON.parse(localStorage.getItem('abSea_leads')||'[]');
+    data.id='lead_'+Date.now();data.submitted=new Date().toISOString();
+    leads.push(data);localStorage.setItem('abSea_leads',JSON.stringify(leads));
+  },1000);
+}
+window.onload=function(){setTimeout(askStep,500);};
+</script>
+</body>
+</html>
