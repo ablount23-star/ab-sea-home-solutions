@@ -1,0 +1,68 @@
+# ServAI — Prometheus Configuration
+# Scrapes metrics from backend, postgres, redis, qdrant, and the host
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  scrape_timeout: 10s
+
+# Alertmanager configuration (optional)
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+# Rule files (load from files)
+rule_files: []
+
+scrape_configs:
+  # ─── Backend (FastAPI) ──────────────────────────────────────────────
+  - job_name: 'servai-backend'
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+    static_configs:
+      - targets: ['backend:8000']
+        labels:
+          service: 'backend'
+          env: '${ENV:-development}'
+
+  # ─── PostgreSQL Exporter ────────────────────────────────────────────
+  - job_name: 'servai-postgres'
+    static_configs:
+      - targets: ['postgres-exporter:9187']
+        labels:
+          service: 'postgres'
+          env: '${ENV:-development}'
+
+  # ─── Redis Exporter ─────────────────────────────────────────────────
+  - job_name: 'servai-redis'
+    static_configs:
+      - targets: ['redis-exporter:9121']
+        labels:
+          service: 'redis'
+          env: '${ENV:-development}'
+
+  # ─── Qdrant ─────────────────────────────────────────────────────────
+  - job_name: 'servai-qdrant'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['qdrant:6333']
+        labels:
+          service: 'qdrant'
+          env: '${ENV:-development}'
+
+  # ─── Node Exporter (Host) ──────────────────────────────────────────
+  - job_name: 'servai-hosts'
+    static_configs:
+      - targets: ['node-exporter:9100']
+        labels:
+          service: 'host'
+          env: '${ENV:-development}'
+
+  # ─── Nginx ─────────────────────────────────────────────────────────
+  - job_name: 'servai-nginx'
+    static_configs:
+      - targets: ['nginx:80']
+        labels:
+          service: 'nginx'
+          env: '${ENV:-development}'

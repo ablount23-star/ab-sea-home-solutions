@@ -1,0 +1,28 @@
+# ServAI — Deployment Configuration Gitignore
+
+# Environment files
+.env
+.env.*.local
+
+# SSL certificates
+nginx/ssl/*.pem
+nginx/ssl/*.key
+
+# Secrets
+**/secrets/
+
+# IDE/Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Docker
+docker-compose.override.yml

@@ -1,0 +1,76 @@
+# ServAI — Deploy to Production
+# Runs on push to main branch (with manual approval)
+
+name: Deploy Production
+
+on:
+  push:
+    branches: [main]
+
+env:
+  DOCKER_REGISTRY: ghcr.io
+  IMAGE_TAG: ${{ github.sha }}
+  K8S_NAMESPACE: servai
+
+jobs:
+  deploy:
+    name: Build & Deploy to Production
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.DOCKER_REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build & Push Backend
+        uses: docker/build-push-action@v5
+        with:
+          context: deploy/backend
+          target: production
+          push: true
+          tags: |
+            ${{ env.DOCKER_REGISTRY }}/${{ github.repository }}/backend:${{ env.IMAGE_TAG }}
+            ${{ env.DOCKER_REGISTRY }}/${{ github.repository }}/backend:latest
+
+      - name: Build & Push Frontend
+        uses: docker/build-push-action@v5
+        with:
+          context: deploy/frontend
+          target: production
+          push: true
+          tags: |
+            ${{ env.DOCKER_REGISTRY }}/${{ github.repository }}/frontend:${{ env.IMAGE_TAG }}
+            ${{ env.DOCKER_REGISTRY }}/${{ github.repository }}/frontend:latest
+
+      - name: Deploy to Kubernetes
+        env:
+          KUBE_CONFIG: ${{ secrets.KUBE_CONFIG_PROD }}
+        run: |
+          mkdir -p $HOME/.kube
+          echo "$KUBE_CONFIG" > $HOME/.kube/config
+          kubectl set image deployment/backend -n ${{ env.K8S_NAMESPACE }} \
+            backend=${{ env.DOCKER_REGISTRY }}/${{ github.repository }}/backend:${{ env.IMAGE_TAG }}
+          kubectl set image deployment/frontend -n ${{ env.K8S_NAMESPACE }} \
+            frontend=${{ env.DOCKER_REGISTRY }}/${{ github.repository }}/frontend:${{ env.IMAGE_TAG }}
+          kubectl rollout status deployment/backend -n ${{ env.K8S_NAMESPACE }} --timeout=10m
+          kubectl rollout status deployment/frontend -n ${{ env.K8S_NAMESPACE }} --timeout=10m
+
+      - name: Run Database Migrations
+        run: |
+          kubectl exec -n ${{ env.K8S_NAMESPACE }} deployment/backend -- alembic upgrade head
+
+      - name: Health Check
+        run: |
+          BACKEND_URL="https://api.servai.app/health"
+          FRONTEND_URL="https://servai.app/api/health"
+          curl -f --retry 5 --retry-delay 10 "$BACKEND_URL"
+          curl -f --retry 5 --retry-delay 10 "$FRONTEND_URL"
