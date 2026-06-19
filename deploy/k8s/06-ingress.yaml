@@ -1,0 +1,76 @@
+# ServAI — Ingress & Secrets
+---
+# TLS Secret (requires cert-manager or pre-created secret)
+# kubectl create secret tls servai-tls --cert=cert.pem --key=key.pem -n servai
+#
+# Or use cert-manager:
+# apiVersion: cert-manager.io/v1
+# kind: Certificate
+# metadata:
+#   name: servai-tls
+#   namespace: servai
+# spec:
+#   secretName: servai-tls
+#   issuerRef:
+#     name: letsencrypt-prod
+#     kind: ClusterIssuer
+#   dnsNames:
+#     - servai.app
+#     - api.servai.app
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: servai-ingress
+  namespace: servai
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - servai.app
+        - api.servai.app
+      secretName: servai-tls
+  rules:
+    - host: servai.app
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 3000
+    - host: api.servai.app
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: backend
+                port:
+                  number: 8000
+---
+# Secrets (replace with your values — DO NOT commit plain secrets)
+apiVersion: v1
+kind: Secret
+metadata:
+  name: servai-secrets
+  namespace: servai
+type: Opaque
+stringData:
+  POSTGRES_USER: servai
+  POSTGRES_PASSWORD: changeme-in-production
+  REDIS_PASSWORD: changeme-in-production
+  SECRET_KEY: changeme-to-a-random-256-bit-key
+  LLM_API_KEY: sk-your-openai-api-key
+  TWILIO_ACCOUNT_SID: ""
+  TWILIO_AUTH_TOKEN: ""
+  SENTRY_DSN: ""
